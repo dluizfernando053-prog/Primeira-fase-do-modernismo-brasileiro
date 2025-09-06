@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modernismo Brasileiro: A Fase Heroica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: The application is structured as a single-page dashboard with tab-based navigation ("Visão Geral", "Ideias-Chave", "Protagonistas", "Criar e Explorar"). This structure was chosen to break down the dense textual information into manageable, thematic chunks, allowing users to explore the content non-linearly. The user selects a topic from the main navigation, and the corresponding content is displayed dynamically. This approach prioritizes user-driven exploration and prevents information overload, making the complex topic more accessible than a simple scrollable document. Key interactions include tab switching to change content sections, clicking on cards within sections to reveal detailed information, and using a new form to generate AI-powered text, adding a creative dimension to the experience. -->
+    <!-- Visualization & Content Choices: 
+        1. Report Info: Timeline of the movement (1922-1930). Goal: Change/Context. Viz Method: Interactive horizontal timeline using HTML/CSS. Interaction: Hover effects on key dates. Justification: Provides clear chronological context. Method: HTML/Tailwind.
+        2. Report Info: Characteristics & Themes. Goal: Organize/Inform. Viz Method: Grid of interactive cards. Interaction: Clicking a card reveals detailed text. Justification: Encourages active engagement and breaks down concepts into digestible pieces. Method: HTML/Tailwind + JS.
+        3. Report Info: Main Authors & Works. Goal: Inform/Compare. Viz Method: A grid of author profile cards that, when clicked, populate a single detailed view pane. Interaction: Click to display author info. Justification: Focuses user attention on one author at a time while keeping the layout clean. Method: HTML/Tailwind + JS.
+        4. Report Info: Literary Style. Goal: Create/Engage. Viz Method: Interactive text generation form. Interaction: User input + button click to generate new content. Justification: This new feature leverages the Gemini API to provide a highly engaging and educational experience, allowing users to apply their knowledge of the movement's styles in a creative way. Method: Gemini API, HTML/Tailwind + JS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F4; /* stone-100 */
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link.active {
+            background-color: #713F12; /* amber-900 */
+            color: #FEF3C7; /* amber-100 */
+        }
+        .nav-link:not(.active):hover {
+            background-color: #FDE68A; /* amber-200 */
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .idea-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .idea-card.active {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            border-color: #713F12; /* amber-900 */
+        }
+        .author-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .author-card:hover {
+            border-color: #B45309; /* amber-700 */
+            transform: translateY(-3px);
+        }
+        .author-card.active {
+            border-color: #713F12; /* amber-900 */
+            background-color: #FEF3C7; /* amber-100 */
+        }
+        .timeline-item {
+            position: relative;
+            border-left: 2px solid #D6D3D1; /* stone-300 */
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -9px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #F5F5F4; /* stone-100 */
+            border: 3px solid #713F12; /* amber-900 */
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <main class="container mx-auto max-w-6xl p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-amber-900">Modernismo Brasileiro</h1>
+            <p class="text-xl md:text-2xl text-stone-600 mt-2">A Fase Heroica (1922-1930)</p>
+        </header>
+
+        <nav class="flex justify-center bg-stone-200 rounded-lg p-2 mb-8 shadow-sm overflow-x-auto whitespace-nowrap">
+            <button id="nav-visao" class="nav-link active font-semibold py-2 px-4 rounded-md">Visão Geral</button>
+            <button id="nav-ideias" class="nav-link font-semibold py-2 px-4 rounded-md">Ideias-Chave</button>
+            <button id="nav-protagonistas" class="nav-link font-semibold py-2 px-4 rounded-md">Protagonistas</button>
+            <button id="nav-criar" class="nav-link font-semibold py-2 px-4 rounded-md">Criar e Explorar</button>
+        </nav>
+
+        <div id="content">
+            <section id="content-visao" class="content-section active">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold text-amber-900 mb-4">O Grito de Ruptura</h2>
+                    <p class="text-lg leading-relaxed text-stone-700 mb-6">
+                        A Primeira Fase do Modernismo no Brasil, de 1922 a 1930, é conhecida como a "fase heroica". Foi um período de combate radical e experimentação intensa, que buscava romper com as tradições artísticas do passado e construir uma identidade cultural genuinamente brasileira. O marco inicial deste movimento foi a audaciosa <strong>Semana de Arte Moderna de 1922</strong>, em São Paulo, um evento que chocou a sociedade conservadora da época ao apresentar novas e revolucionárias formas de expressão na literatura, música e artes plásticas. Esta fase lançou as bases para toda a produção artística moderna no país.
+                    </p>
+                    <div class="relative pl-4">
+                        <div class="timeline-item pl-8 pb-8">
+                            <div class="timeline-dot"></div>
+                            <h3 class="text-lg font-semibold text-stone-800">1922 - O Estopim</h3>
+                            <p class="text-stone-600">A Semana de Arte Moderna acontece em São Paulo, apresentando obras de Mário de Andrade, Oswald de Andrade, Villa-Lobos, Anita Malfatti e outros, causando polêmica e definindo o início do movimento.</p>
+                        </div>
+                        <div class="timeline-item pl-8 pb-8">
+                            <div class="timeline-dot"></div>
+                            <h3 class="text-lg font-semibold text-stone-800">1924 - A Redescoberta</h3>
+                            <p class="text-stone-600">Oswald de Andrade lança o "Manifesto da Poesia Pau-Brasil", propondo uma arte de "exportação" que valorizasse as raízes culturais brasileiras de forma primitiva e original.</p>
+                        </div>
+                         <div class="timeline-item pl-8 pb-8">
+                            <div class="timeline-dot"></div>
+                            <h3 class="text-lg font-semibold text-stone-800">1928 - A Deglutição Cultural</h3>
+                            <p class="text-stone-600">O "Manifesto Antropófago", também de Oswald, radicaliza a proposta anterior. A ideia era "devorar" a cultura estrangeira e digeri-la, transformando-a em algo autenticamente brasileiro. Publicação de "Macunaíma", de Mário de Andrade.</p>
+                        </div>
+                        <div class="timeline-item pl-8">
+                            <div class="timeline-dot"></div>
+                            <h3 class="text-lg font-semibold text-stone-800">1930 - Novas Direções</h3>
+                            <p class="text-stone-600">O fim da fase heroica é marcado por mudanças políticas no Brasil (Revolução de 1930) e o surgimento de novas preocupações sociais, que dariam origem à segunda fase do Modernismo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-ideias" class="content-section">
+                 <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-amber-900">Pilares da Revolução Artística</h2>
+                    <p class="text-lg text-stone-600 mt-2">Explore os conceitos fundamentais que guiaram os artistas da primeira fase. Clique em cada cartão para descobrir mais sobre as características e temas que definiram o movimento.</p>
+                </div>
+                <div id="ideas-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+                 <div id="idea-details" class="mt-6 bg-white p-6 rounded-lg shadow-md min-h-[150px]">
+                    <p class="text-stone-500 text-center">Selecione uma ideia para ver os detalhes.</p>
+                </div>
+            </section>
+
+            <section id="content-protagonistas" class="content-section">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-amber-900">As Mentes por Trás do Movimento</h2>
+                    <p class="text-lg text-stone-600 mt-2">Conheça os principais autores da fase heroica e suas obras mais emblemáticas. Clique no nome de um autor para ver sua contribuição fundamental para a arte brasileira.</p>
+                </div>
+                <div class="lg:flex gap-8">
+                    <div id="authors-list" class="lg:w-1/3 grid grid-cols-2 lg:grid-cols-1 gap-4 mb-6 lg:mb-0">
+                    </div>
+                    <div id="author-details-container" class="lg:w-2/3 bg-white p-6 rounded-lg shadow-md">
+                         <div id="author-details-placeholder">
+                             <p class="text-stone-500 text-center">Selecione um autor para ver os detalhes.</p>
+                         </div>
+                         <div id="author-details-content" class="hidden">
+                            <h3 id="author-name" class="text-2xl font-bold text-amber-800 mb-2"></h3>
+                            <p id="author-bio" class="text-stone-700 leading-relaxed mb-4"></p>
+                            <h4 class="text-lg font-semibold text-stone-800 mb-2">Obras Marcantes:</h4>
+                            <p id="author-works" class="text-stone-600 italic"></p>
+                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="content-criar" class="content-section">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold text-amber-900 mb-4">Gerador de Texto Modernista ✨</h2>
+                    <p class="text-lg leading-relaxed text-stone-700 mb-6">
+                        Explore a escrita modernista de forma prática! Selecione um estilo, escreva um tema e deixe a IA gerar um texto original para você.
+                    </p>
+                    <div class="flex flex-col md:flex-row gap-4 mb-4">
+                        <div class="flex-1">
+                            <label for="style-select" class="block font-semibold mb-2">Estilo Modernista:</label>
+                            <select id="style-select" class="w-full p-2 border-2 border-stone-300 rounded-md focus:outline-none focus:border-amber-500">
+                                <option value="mario">Verso Livre (Mário de Andrade)</option>
+                                <option value="oswald">Prosa Telegráfica (Oswald de Andrade)</option>
+                                <option value="bandeira">Lírica Sensível (Manuel Bandeira)</option>
+                            </select>
+                        </div>
+                        <div class="flex-1">
+                            <label for="topic-input" class="block font-semibold mb-2">Seu Tema:</label>
+                            <input type="text" id="topic-input" placeholder="Ex: o sol na cidade, a vida no interior..." class="w-full p-2 border-2 border-stone-300 rounded-md focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <button id="generate-btn" class="w-full bg-amber-900 text-amber-100 font-bold py-3 px-4 rounded-md shadow-md hover:bg-amber-800 transition-colors">
+                        Gerar Texto ✨
+                    </button>
+                    
+                    <div id="loading-indicator" class="hidden mt-4 text-center text-stone-600 italic">
+                        <p>Gerando seu texto... Aguarde um momento.</p>
+                    </div>
+
+                    <div id="generated-text-container" class="mt-6 p-6 bg-white rounded-lg shadow-inner min-h-[150px] border-2 border-stone-200">
+                        <p id="generated-text" class="text-stone-700 whitespace-pre-wrap">Seu texto gerado aparecerá aqui.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = {
+                visao: document.getElementById('nav-visao'),
+                ideias: document.getElementById('nav-ideias'),
+                protagonistas: document.getElementById('nav-protagonistas'),
+                criar: document.getElementById('nav-criar'),
+            };
+
+            const contentSections = {
+                visao: document.getElementById('content-visao'),
+                ideias: document.getElementById('content-ideias'),
+                protagonistas: document.getElementById('content-protagonistas'),
+                criar: document.getElementById('content-criar'),
+            };
+            
+            const ideasData = {
+                ruptura: {
+                    title: 'Ruptura com o Passado',
+                    icon: '💥',
+                    content: 'Rejeição total à estética parnasiana, ao simbolismo e ao academismo do século XIX. Os modernistas consideravam essas formas de arte ultrapassadas e distantes da realidade brasileira, buscando uma linguagem que refletisse o país de forma autêntica.'
+                },
+                liberdade: {
+                    title: 'Liberdade de Expressão',
+                    icon: '🕊️',
+                    content: 'Valorização da liberdade formal. Na poesia, isso se traduziu no abandono da métrica e da rima fixa, com o uso do verso livre. Na prosa, a narrativa tornou-se mais dinâmica e fragmentada, aproximando-se da linguagem falada.'
+                },
+                nacionalismo: {
+                    title: 'Nacionalismo Crítico',
+                    icon: '🇧🇷',
+                    content: 'Busca por uma identidade nacional que não fosse idealizada ou ufanista, como no Romantismo. A proposta era valorizar o que era genuinamente brasileiro, incluindo a "língua brasileira", com suas gírias e sotaques, como matéria-prima para a arte.'
+                },
+                cotidiano: {
+                    title: 'O Cotidiano',
+                    icon: '🏙️',
+                    content: 'A vida urbana, as festas populares, os costumes e os hábitos do povo brasileiro se tornaram temas centrais. A arte deixou de focar em temas nobres e clássicos para explorar o dia a dia das pessoas comuns, com sua beleza e suas contradições.'
+                },
+                origens: {
+                    title: 'Resgate das Origens',
+                    icon: '🌿',
+                    content: 'Uma profunda valorização da cultura indígena, do folclore e das tradições populares. Movimentos como o Pau-Brasil e a Antropofagia buscaram "devorar" a cultura europeia e digeri-la com os elementos da identidade nacional, criando algo novo e único.'
+                },
+                critica: {
+                    title: 'Crítica Social',
+                    icon: '🗣️',
+                    content: 'Os artistas modernistas não hesitaram em criticar a sociedade brasileira da época, expondo suas desigualdades, o contraste entre o desenvolvimento urbano e o atraso do campo, e a exploração social.'
+                }
+            };
+            
+            const authorsData = {
+                mario: {
+                    name: 'Mário de Andrade',
+                    bio: 'Considerado o "papa" do modernismo, foi um dos principais organizadores da Semana de 22. Polímata, atuou como poeta, romancista, musicólogo e crítico. Sua obra buscou sintetizar as várias facetas da cultura brasileira.',
+                    works: '"Pauliceia Desvairada", "Macunaíma: O herói sem nenhum caráter"'
+                },
+                oswald: {
+                    name: 'Oswald de Andrade',
+                    bio: 'Figura central e provocadora do movimento, foi o autor dos manifestos mais importantes da fase. Sua obra é marcada pelo humor, pela ironia, pela fragmentação e por uma linguagem telegráfica e inovadora.',
+                    works: '"Manifesto Pau-Brasil", "Manifesto Antropófago", "Memórias Sentimentais de João Miramar"'
+                },
+                bandeira: {
+                    name: 'Manuel Bandeira',
+                    bio: 'Poeta de lirismo sensível e melancólico, rompeu com a rigidez formal para tratar de temas do cotidiano, como a doença, a morte, a infância e as pequenas alegrias, em uma linguagem coloquial, direta e profundamente humana.',
+                    works: '"Carnaval", "Libertinagem"'
+                },
+                alcantara: {
+                    name: 'Alcântara Machado',
+                    bio: 'Escritor e jornalista que se destacou por retratar de maneira inovadora a vida dos imigrantes italianos em São Paulo. Utilizou uma linguagem cheia de gírias e coloquialismos para capturar a oralidade desses novos brasileiros.',
+                    works: '"Brás, Bexiga e Barra Funda"'
+                }
+            };
+
+            function switchTab(tabId) {
+                Object.values(navLinks).forEach(link => link.classList.remove('active'));
+                Object.values(contentSections).forEach(section => section.classList.remove('active'));
+
+                navLinks[tabId].classList.add('active');
+                contentSections[tabId].classList.add('active');
+            }
+
+            Object.keys(navLinks).forEach(key => {
+                navLinks[key].addEventListener('click', () => switchTab(key));
+            });
+            
+            const ideasContainer = document.getElementById('ideas-container');
+            const ideaDetails = document.getElementById('idea-details');
+            
+            Object.keys(ideasData).forEach(key => {
+                const idea = ideasData[key];
+                const card = document.createElement('div');
+                card.className = 'idea-card bg-white p-6 rounded-lg shadow-md border-2 border-transparent';
+                card.dataset.id = key;
+                card.innerHTML = `
+                    <div class="text-3xl mb-2">${idea.icon}</div>
+                    <h3 class="text-xl font-semibold text-stone-800">${idea.title}</h3>
+                `;
+                card.addEventListener('click', () => showIdeaDetails(key));
+                ideasContainer.appendChild(card);
+            });
+            
+            function showIdeaDetails(ideaId) {
+                const idea = ideasData[ideaId];
+                ideaDetails.innerHTML = `
+                    <h3 class="text-xl font-bold text-amber-800 mb-2">${idea.title}</h3>
+                    <p class="text-lg text-stone-700 leading-relaxed">${idea.content}</p>
+                `;
+                
+                document.querySelectorAll('.idea-card').forEach(c => c.classList.remove('active'));
+                document.querySelector(`.idea-card[data-id="${ideaId}"]`).classList.add('active');
+            }
+            
+            const authorsList = document.getElementById('authors-list');
+            const authorDetailsContainer = document.getElementById('author-details-container');
+            const authorDetailsPlaceholder = document.getElementById('author-details-placeholder');
+            const authorDetailsContent = document.getElementById('author-details-content');
+            
+            Object.keys(authorsData).forEach(key => {
+                const author = authorsData[key];
+                const card = document.createElement('div');
+                card.className = 'author-card bg-white p-4 rounded-lg shadow-sm border-2 border-stone-200';
+                card.dataset.id = key;
+                card.innerHTML = `<h3 class="text-lg font-semibold text-stone-800">${author.name}</h3>`;
+                card.addEventListener('click', () => showAuthorDetails(key));
+                authorsList.appendChild(card);
+            });
+
+            function showAuthorDetails(authorId) {
+                const author = authorsData[authorId];
+                
+                authorDetailsPlaceholder.classList.add('hidden');
+                authorDetailsContent.classList.remove('hidden');
+
+                document.getElementById('author-name').textContent = author.name;
+                document.getElementById('author-bio').textContent = author.bio;
+                document.getElementById('author-works').textContent = author.works;
+
+                document.querySelectorAll('.author-card').forEach(c => c.classList.remove('active'));
+                document.querySelector(`.author-card[data-id="${authorId}"]`).classList.add('active');
+            }
+
+            const generateBtn = document.getElementById('generate-btn');
+            const topicInput = document.getElementById('topic-input');
+            const styleSelect = document.getElementById('style-select');
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const generatedText = document.getElementById('generated-text');
+
+            generateBtn.addEventListener('click', async () => {
+                const topic = topicInput.value.trim();
+                const style = styleSelect.value;
+                if (!topic) {
+                    generatedText.textContent = 'Por favor, insira um tema para gerar o texto.';
+                    return;
+                }
+
+                generatedText.textContent = '';
+                loadingIndicator.classList.remove('hidden');
+
+                let systemPrompt = '';
+                let userPrompt = '';
+
+                if (style === 'mario') {
+                    systemPrompt = 'Você é Mário de Andrade. Escreva um poema em verso livre, com linguagem coloquial e foco no cotidiano. Use versos curtos e explore sensações e impressões.';
+                    userPrompt = `Escreva um poema sobre: ${topic}`;
+                } else if (style === 'oswald') {
+                    systemPrompt = 'Você é Oswald de Andrade. Escreva uma prosa telegráfica, com frases curtas e diretas. Use humor, ironia e fragmentação para criar um texto que capture a essência da modernidade.';
+                    userPrompt = `Escreva um texto telegráfico sobre: ${topic}`;
+                } else if (style === 'bandeira') {
+                    systemPrompt = 'Você é Manuel Bandeira. Escreva um texto poético com um tom melancólico e sensível. Use uma linguagem simples para expressar sentimentos sobre a vida, a infância, ou o passar do tempo.';
+                    userPrompt = `Escreva um texto lírico sobre: ${topic}`;
+                }
+
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userPrompt }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(`Erro da API: ${errorData.error.message}`);
+                    }
+
+                    const result = await response.json();
+                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    
+                    if (text) {
+                        generatedText.textContent = text;
+                    } else {
+                        generatedText.textContent = 'Não foi possível gerar o texto. Tente novamente.';
+                    }
+
+                } catch (error) {
+                    generatedText.textContent = `Erro ao gerar o texto: ${error.message}`;
+                    console.error('API Error:', error);
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
